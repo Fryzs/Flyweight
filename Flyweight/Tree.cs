@@ -42,14 +42,14 @@ namespace Flyweight
             };
 
 
-            float weatherMul = env.GrowthMultiplier; // 0.6..1.4
+            float weatherMul = env.GrowthMultiplier; // 0.85..1.30
 
             float baseDelta = (float)(Type.GrowthRate) * seasonMul * weatherMul * Health;
             if (Height < (float)Type.MaxHeight)
                 Height = Math.Min((float)Type.MaxHeight, Height + baseDelta);
 
             // здоров’я трохи падає при поганих умовах
-            float damage = env.Stress; // 0..0.03
+            float damage = env.Stress; // 0.006..0.028
             Health = Math.Max(0.2f, Health - damage);
         }
 

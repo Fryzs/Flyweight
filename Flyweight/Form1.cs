@@ -1,4 +1,4 @@
-using System.DirectoryServices.ActiveDirectory;
+﻿using System.DirectoryServices.ActiveDirectory;
 
 namespace Flyweight
 {
@@ -14,7 +14,6 @@ namespace Flyweight
         {
 
             InitializeComponent();
-            this.Paint += Form1_Paint;
             _forest = new Forest(_factory);
 
             DoubleBuffered = true;
@@ -25,20 +24,19 @@ namespace Flyweight
 
         private void UpdateInfo()
         {
-            label1.Text = $"�����: {_forest.TreeCount} | " +
-                $"����: {_forest.FlyweightCount} | �����: {_env.Season}";
-        }
-        private void Form1_Load(object sender, EventArgs e)
-        {
+            label1.Text = $"Дерев: {_forest.TreeCount} | " +
+                $"Види: {_forest.FlyweightCount} | Сезон: {_env.Season}";
         }
 
 
         private void PlantRandomTrees(int count)
         {
             int minY = 120;
-            int maxY = ClientSize.Height - 40;
+            // На маленькому (або згорнутому) вікні межі могли перехреститися, і
+            // Random.Next кидав ArgumentOutOfRangeException.
+            int maxY = Math.Max(minY + 1, ClientSize.Height - 40);
             int minX = 30;
-            int maxX = Math.Max(60, ClientSize.Width - 30);
+            int maxX = Math.Max(minX + 1, ClientSize.Width - 30);
 
             for (int i = 0; i < count; i++)
             {
@@ -119,11 +117,11 @@ namespace Flyweight
         {
             e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
 
-            // ���/����� (������'������)
+            // фон/земля (необов'язково)
             using (var ground = new SolidBrush(Color.FromArgb(235, 245, 235)))
                 e.Graphics.FillRectangle(ground, 0, 60, ClientSize.Width, ClientSize.Height - 60);
 
-            // ��� ��������� ������
+            // тут малюються дерева
             _forest.DrawAll(e.Graphics);
         }
     }

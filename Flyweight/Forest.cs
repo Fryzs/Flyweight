@@ -22,7 +22,10 @@ namespace Flyweight
         public void PlantTree(int x, int y, string speciesName, Color leafColor, Color trunkColor, double growthRate, double maxHeight)
         {
             var type = _factory.GetTreeType(speciesName, leafColor, trunkColor, growthRate, maxHeight);
-            _trees.Add(new Tree(x, y, type));
+            // Дерева тримаються впорядкованими за Y (ближчі малюються поверх),
+            // тож DrawAll більше не сортує список на кожному кадрі.
+            int index = _trees.FindLastIndex(t => t.Y <= y) + 1;
+            _trees.Insert(index, new Tree(x, y, type));
         }
 
         public void SimulateStep(EnvironmentModel env)
@@ -34,7 +37,6 @@ namespace Flyweight
         public void DrawAll(Graphics g)
         {
             // Малюємо “дальші” дерева першими (за Y), щоб передні перекривали задні
-            _trees.Sort((a, b) => a.Y.CompareTo(b.Y));
 
             for (int i = 0; i < _trees.Count; i++)
                 _trees[i].Draw(g);
