@@ -103,7 +103,7 @@
             Controls.Add(button1);
             Controls.Add(label1);
             Name = "Form1";
-            Text = "Form1";
+            Text = "Ліс";
             Paint += Form1_Paint;
             ResumeLayout(false);
             PerformLayout();

@@ -14,6 +14,7 @@ namespace Flyweight
         {
 
             InitializeComponent();
+            UiTheme.Theme.Apply(this);
             _forest = new Forest(_factory);
 
             DoubleBuffered = true;
